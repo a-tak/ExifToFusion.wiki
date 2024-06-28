@@ -1,0 +1,58 @@
+(作成中!)
+
+## はじめに
+
+本スクリプトはタイトル毎のプラグイン作ることで、いろんなFusionタイトルに対応できるようにしてあります。
+ここではその作成方法について記載します。
+
+## サンプル Text+用プラグイン
+
+[title/text_plus.py](https://github.com/a-tak/ExifToFusion/blob/768883a1e68c2aa7fe767b45fec653b9cb4bc092/title/text_plus.py)
+
+```python
+from lib.base import ExifInfo, TitleSetterAbs
+
+class Text_Plus(TitleSetterAbs):
+    def __init__(self):
+        self.lines = []
+
+    def GetName(self) -> str:
+        return "Text+"
+    
+    def GetFirstToolName(self) -> str:
+        return "Template"
+    
+    def GenerateFusionParameter(self, exifinfo: ExifInfo) -> dict:
+        self.SetValue("Camera", exifinfo.Camera)
+        self.SetValue("Lens", exifinfo.Lens)
+        self.SetValue("F.Number", super().GetFNumber(exifinfo))
+        self.SetValue("SS", exifinfo.SS)
+        self.SetValue("ISO", exifinfo.ISO)
+        self.SetValue("WB", exifinfo.WB)
+        self.SetValue("Format", exifinfo.Format)
+        self.SetValue("Size", exifinfo.Size)
+        self.SetValue("LUT", exifinfo.LUT)
+        
+        result = "\n".join(self.lines)
+        return {
+            "StyledText": result,
+        }
+    
+    def SetValue(self, name: str, value: str):
+        if value is None or value == "":
+            return
+        self.lines.append(f"{name} : {value}")
+```
+
+## 各部の説明
+
+* Fusionタイトル毎に一つのクラスを作成する必要があります
+* クラスは必ず`TitleSetterAbs`を継承する必要があります
+* GetNameメソッドではメディアプールに表示されるFusionタイトルの名前を返すように実装してください
+* GetFirstToolNameメソッドでは対象のFusionタイトルをFusion画面で開いたときの一番最初のノードの名前を返すように実装してください
+* GenerateFusionParameterではFusionタイトルのどのパラメーターにどの値を設定するかを投入した辞書型ノ変数を返すように実装する必要があります。後述します。
+
+## GenerateFusionParameterの実装
+
+(作成中!)
+
