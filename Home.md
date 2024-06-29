@@ -6,13 +6,44 @@
 
 DaVinci Resolve 19 Studioで動作確認しています。
 
-無償版DaVinci Resolveではスクリプトが動作しないため利用できません。
-
-利用にはPythonやExiftoolのインストールが必要ですが、現在Windowsの手順しか記載しておりません(Macもってないため)。
-
 ## 注意事項
 
 スクリプトの中にはデータの書き換えを行うものもあります。利用によってデータの消失がないとも言えません。利用する際にはプロジェクトや素材のバックアップをした上で行ってください。
+
+## 必要環境
+
+* DaVinci Resolve Studio 19(無償版DaVinci Resolveではスクリプトが動作しないため利用できません)
+* Python 3.7
+* Exiftool 12.87
+
+## ダウンロード
+
+https://github.com/a-tak/ExifToFusion/releases
+
+`Assets`からzipファイルをダウンロードしてください。
+
+![image](https://github.com/a-tak/ExifToFusion/assets/4591907/b8cec85b-c507-4840-80bf-4e0dedbed7e2)
+
+## ダウンロードしたファイルの置き場所
+
+プラットフォーム毎に下記のフォルダに解凍して出来たフォルダ(ExifToFusion-x.x.xなど)をまるごとコピーしてください。
+
+### Windows
+
+      - All users: %PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Fusion\Scripts
+      - Specific user: %APPDATA%\Roaming\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts
+    Mac OS X:
+      - All users: /Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts
+      - Specific user:  /Users/<UserName>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts
+    Windows:
+    Linux:
+      - All users: /opt/resolve/Fusion/Scripts  (or /home/resolve/Fusion/Scripts/ depending on installation)
+      - Specific user: $HOME/.local/share/DaVinciResolve/Fusion/Scripts
+
+
+`C:\ProgramData\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Comp`
+または
+`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp`
 
 ## Pythonインストール
 
@@ -62,12 +93,6 @@ Exiftoolのインストールが必要になります。
 ```powershell
 choco install -y exiftool
 ```
-
-## 作成したスクリプトの置き場
-
-`C:\ProgramData\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Comp`
-または
-`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp`
 
 ## 環境設定の変更
 
