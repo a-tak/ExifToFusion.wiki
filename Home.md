@@ -28,8 +28,6 @@ https://github.com/a-tak/ExifToFusion/releases
 
 プラットフォーム毎に下記のフォルダに解凍して出来たフォルダ(ExifToFusion-x.x.xなど)をまるごとコピーしてください。
 
-### Windows
-
       - All users: %PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Comp
       - Specific user: %APPDATA%\Roaming\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp
     Mac OS X:
