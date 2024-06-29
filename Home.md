@@ -30,20 +30,15 @@ https://github.com/a-tak/ExifToFusion/releases
 
 ### Windows
 
-      - All users: %PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Fusion\Scripts
-      - Specific user: %APPDATA%\Roaming\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts
+      - All users: %PROGRAMDATA%\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Comp
+      - Specific user: %APPDATA%\Roaming\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp
     Mac OS X:
-      - All users: /Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts
-      - Specific user:  /Users/<UserName>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts
+      - All users: /Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts\Comp
+      - Specific user:  /Users/<UserName>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts\Comp
     Windows:
     Linux:
-      - All users: /opt/resolve/Fusion/Scripts  (or /home/resolve/Fusion/Scripts/ depending on installation)
-      - Specific user: $HOME/.local/share/DaVinciResolve/Fusion/Scripts
-
-
-`C:\ProgramData\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\Comp`
-または
-`%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Comp`
+      - All users: /opt/resolve/Fusion/Scripts\Comp  (or /home/resolve/Fusion/Scripts/\Comp depending on installation)
+      - Specific user: $HOME/.local/share/DaVinciResolve/Fusion/Scripts\Comp
 
 ## Pythonインストール
 
