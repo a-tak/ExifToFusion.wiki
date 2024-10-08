@@ -16,11 +16,11 @@ class Text_Plus(TitleSetterAbs):
     def __init__(self):
         self.lines = []
 
-    def GetName(self) -> str:
-        return "Text+"
+    def GetNames(self) -> list[str]:
+        return ["Text+"]
     
-    def GetFirstToolName(self) -> str:
-        return "Template"
+    def GetFirstToolNames(self) -> list[str]:
+        return ["Template"]
     
     def GenerateFusionParameter(self, exifinfo: ExifInfo) -> dict:
         self.SetValue("Camera", exifinfo.Camera)
@@ -48,8 +48,8 @@ class Text_Plus(TitleSetterAbs):
 
 * Fusionタイトル毎に一つのクラスを作成する必要があります
 * クラスは必ず`TitleSetterAbs`を継承する必要があります
-* GetNameメソッドではメディアプールに表示されるFusionタイトルの名前を返すように実装してください
-* GetFirstToolNameメソッドでは対象のFusionタイトルをFusion画面で開いたときの一番最初のノードの名前を返すように実装してください
+* GetNamesメソッドではメディアプールに表示されるFusionタイトルの名前を返すように実装してください。Fusionタイトルのバージョンアップなどで表記に揺らぎがある場合も考慮して複数の名称を指定出来ます。
+* GetFirstToolNamesメソッドでは対象のFusionタイトルをFusion画面で開いたときの一番最初のノードの名前を返すように実装してください。こちらもGetNamesと同様複数の名称を指定出来ます。
 * GenerateFusionParameterではFusionタイトルのどのパラメーターにどの値を設定するかを投入した辞書型ノ変数を返すように実装する必要があります。後述します。
 
 ## GenerateFusionParameterの実装
